@@ -1,4 +1,4 @@
-const ORS_API_KEY = "YOUR_FREE_OPENROUTESERVICE_KEY"; // Replace with your free key
+const ORS_API_KEY = "eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6ImE0Yjk4OWViYjkyMzQwZGFhZmYxMjBkNWI3ZmRjNTZhIiwiaCI6Im11cm11cjY0In0="; // Replace with your free key
 let selectedMode = "transit";
 let selectedPref = "fastest";
 
