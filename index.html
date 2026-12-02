@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GTAtravlr</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GTAtravlr">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <style>
+    body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #0f172a; }
+    #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+    .panel {
+      position: absolute; top: calc(env(safe-area-inset-top, 12px) + 8px); left: 12px; right: 12px;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      padding: 14px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); z-index: 10;
+    }
+    .brand { font-weight: 800; font-size: 16px; color: #0f172a; margin-bottom: 8px; letter-spacing: -0.3px; }
+    input {
+      width: 100%; padding: 10px; margin-bottom: 8px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 16px; box-sizing: border-box;
+    }
+    .row { display: flex; gap: 6px; margin-top: 4px; }
+    .btn {
+      flex: 1; padding: 8px 4px; background: #e2e8f0; border: none; border-radius: 8px;
+      font-size: 13px; font-weight: 600; color: #334155; cursor: pointer;
+    }
+    .btn.active { background: #0284c7; color: #ffffff; }
+    .go-btn { width: 100%; margin-top: 8px; padding: 10px; background: #008559; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 15px; }
+    #results {
+      position: absolute; bottom: calc(env(safe-area-inset-bottom, 12px) + 12px); left: 12px; right: 12px;
+      background: white; padding: 14px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      z-index: 10; display: none; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div class="brand">GTAtravlr</div>
+    <input type="text" id="origin" placeholder="From (e.g., Milton GO, Square One)" />
+    <input type="text" id="destination" placeholder="To (e.g., Oakville GO, Union Station)" />
+    
+    <div class="row" id="mode-group">
+      <button class="btn active" data-mode="transit">Transit</button>
+      <button class="btn" data-mode="cycling-regular">Bike</button>
+      <button class="btn" data-mode="foot-walking">Walk</button>
+    </div>
+
+    <div class="row" id="pref-group">
+      <button class="btn active" data-pref="fastest">Fastest</button>
+      <button class="btn" data-pref="shortest">Shortest</button>
+      <button class="btn" data-pref="recommended">Optimal</button>
+    </div>
+
+    <button class="go-btn" onclick="findRoute()">Find Route</button>
+  </div>
+
+  <div id="results"></div>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
