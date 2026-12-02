@@ -1,0 +1,58 @@
+{
+  "version": 8,
+  "name": "GTAtravlr Clean Map",
+  "sources": {
+    "openfreemap": {
+      "type": "vector",
+      "url": "https://tiles.openfreemap.org/planet"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": { "background-color": "#f8fafc" }
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "source": "openfreemap",
+      "source-layer": "water",
+      "paint": { "fill-color": "#cbd5e1" }
+    },
+    {
+      "id": "roads",
+      "type": "line",
+      "source": "openfreemap",
+      "source-layer": "transportation",
+      "filter": ["in", "class", "motorway", "trunk", "primary", "secondary", "tertiary"],
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": 2.5
+      }
+    },
+    {
+      "id": "transit-rail-go",
+      "type": "line",
+      "source": "openfreemap",
+      "source-layer": "transportation",
+      "filter": ["==", "transit_type", "rail"],
+      "paint": {
+        "line-color": "#008559",
+        "line-width": 3.5
+      }
+    },
+    {
+      "id": "cycling-paths",
+      "type": "line",
+      "source": "openfreemap",
+      "source-layer": "transportation",
+      "filter": ["in", "class", "path", "track"],
+      "paint": {
+        "line-color": "#0ea5e9",
+        "line-width": 2,
+        "line-dasharray": [2, 2]
+      }
+    }
+  ]
+}
