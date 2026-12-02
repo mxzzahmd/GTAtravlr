@@ -1,0 +1,11 @@
+# API Keys & Local Configuration
+config.js
+.env
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Code Editor Folders
+.vscode/
+.idea/
