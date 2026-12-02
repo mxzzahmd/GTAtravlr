@@ -1,4 +1,0 @@
-// config.js
-const CONFIG = {
-  ORS_API_KEY: "eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6ImE0Yjk4OWViYjkyMzQwZGFhZmYxMjBkNWI3ZmRjNTZhIiwiaCI6Im11cm11cjY0In0="
-};
